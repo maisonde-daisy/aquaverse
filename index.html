@@ -445,6 +445,19 @@ footer a{ color:#7c3aed; text-decoration:none; font-weight:600; background:linea
 @media(max-width:380px){
   .overview-grid{ grid-template-columns:1fr; }
 }
+
+/* ══ RECORD PLAYER (login ke side main) ══ */
+.modal{ flex-wrap:wrap; gap:24px; overflow:auto; align-content:safe center; }
+.modal-box{ max-width:92vw; box-sizing:border-box; }
+.player-wrap{ width:400px; max-width:92vw; text-align:center; }
+.player-wrap svg{ width:100%; height:auto; display:block; filter:drop-shadow(0 12px 30px rgba(120,80,200,0.3)); }
+#vinyl{ transform-origin:634px 583px; animation:spin 2.4s linear infinite; animation-play-state:paused; }
+.player-wrap.playing #vinyl{ animation-play-state:running; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+#tonearm{ transform-origin:1022px 200px; transform:rotate(-16deg); transition:transform 0.4s; cursor:grab; touch-action:none; outline:none; }
+#tonearm.dragging{ transition:none; cursor:grabbing; }
+#tonearm:focus-visible{ filter:drop-shadow(0 0 14px #8b5cf6); }
+.player-status{ margin-top:10px; font-size:13px; font-weight:700; color:#fff; text-shadow:0 1px 6px rgba(60,20,120,0.8); }
 </style>
 </head>
 <body>
@@ -551,6 +564,39 @@ footer a{ color:#7c3aed; text-decoration:none; font-weight:600; background:linea
 </div>
 
 <div id="loginModal" class="modal">
+  <div class="player-wrap" id="playerWrap">
+    <svg viewBox="80 60 1100 1120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="pkbl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd3f1"/><stop offset="1" stop-color="#c3e8ff"/></linearGradient>
+        <linearGradient id="disc" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#ffc0e8"/><stop offset="0.45" stop-color="#b9a9ee"/><stop offset="1" stop-color="#22c0fa"/></linearGradient>
+        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f4fa"/><stop offset="0.5" stop-color="#a9a9bb"/><stop offset="1" stop-color="#e8e8f2"/></linearGradient>
+      </defs>
+      <rect x="108" y="92" width="1042" height="1060" rx="70" fill="url(#pkbl)" stroke="#fff" stroke-width="14"/>
+      <rect x="135" y="118" width="988" height="1008" rx="55" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="5"/>
+      <g id="vinyl">
+        <circle cx="634" cy="583" r="450" fill="url(#disc)" stroke="#fff" stroke-width="5"/>
+        <g fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="3"><circle cx="634" cy="583" r="170"/><circle cx="634" cy="583" r="194"/><circle cx="634" cy="583" r="218"/><circle cx="634" cy="583" r="242"/><circle cx="634" cy="583" r="266"/><circle cx="634" cy="583" r="290"/><circle cx="634" cy="583" r="314"/><circle cx="634" cy="583" r="338"/><circle cx="634" cy="583" r="362"/><circle cx="634" cy="583" r="386"/><circle cx="634" cy="583" r="410"/><circle cx="634" cy="583" r="434"/></g>
+        <path d="M634 583L330 251A450 450 0 0 1 450 172ZM634 583L938 915A450 450 0 0 1 818 994Z" fill="#fff" opacity="0.45"/>
+        <circle cx="634" cy="583" r="145" fill="url(#pkbl)" stroke="#fff" stroke-width="6"/>
+      </g>
+      <circle cx="634" cy="583" r="16" fill="url(#metal)" stroke="#777" stroke-width="3"/>
+      <g fill="url(#metal)" stroke="#fff" stroke-width="7">
+        <circle cx="210" cy="878" r="31"/><circle cx="268" cy="1014" r="66"/><circle cx="898" cy="1024" r="31"/><circle cx="1040" cy="911" r="32"/><circle cx="1040" cy="1022" r="52"/>
+      </g>
+      <rect x="442" y="1064" width="372" height="28" rx="14" fill="url(#pkbl)" stroke="#8fc8f5" stroke-width="4"/>
+      <circle cx="508" cy="1078" r="20" fill="#f6e9f8" stroke="#a9a9bb" stroke-width="4"/>
+      <path d="M452 1040v14M496 1040v14M540 1040v14M584 1040v14M628 1040v14M672 1040v14M716 1040v14M760 1040v14M804 1040v14" stroke="#8a7fb0" stroke-width="4"/>
+      <circle cx="1022" cy="200" r="78" fill="#e4eefc" stroke="#fff" stroke-width="6"/>
+      <g id="tonearm" tabindex="0" role="button" aria-label="Stylus: disk par rakhein ya hatayein">
+        <path d="M1022 200V610Q1022 640 1004 662L960 725" fill="none" stroke="url(#metal)" stroke-width="34" stroke-linecap="round"/>
+        <rect x="990" y="250" width="66" height="112" rx="10" fill="url(#metal)"/>
+        <g transform="rotate(36 925 768)"><rect x="882" y="705" width="86" height="126" rx="20" fill="#ffd0ee" stroke="#fff" stroke-width="6"/><circle cx="925" cy="803" r="10" fill="#8d8da0"/></g>
+        <circle cx="1022" cy="190" r="62" fill="url(#metal)" stroke="#8d8da0" stroke-width="5"/>
+      </g>
+    </svg>
+    <div class="player-status" id="playerStatus" aria-live="polite">Stylus ko disk par rakhiye 🎵</div>
+    <audio id="song" src="gentle-breeze.mp3" preload="auto"></audio>
+  </div>
   <div class="modal-box">
     <div class="modal-toggle-indicator" onclick="closeLogin()"></div>
     <h3 id="formTitle">Login</h3>
@@ -830,8 +876,55 @@ function goHome(){
   document.querySelector('nav li.nav-home').classList.add('nav-active');
 }
 
+
+/* ══ RECORD PLAYER ══ */
+const song=document.getElementById('song'), arm=document.getElementById('tonearm'), playerWrap=document.getElementById('playerWrap'), playerStatus=document.getElementById('playerStatus');
+const REST=-16, ON_DISC=0, MAX=22;   /* stylus ke angle */
+let armAngle=REST, grab=null;
+
+function setArm(a){ armAngle=Math.max(REST,Math.min(MAX,a)); arm.style.transform='rotate('+armAngle+'deg)'; }
+function onDisc(){ return armAngle>-9; }
+function playSong(){
+  song.play().then(()=>{
+    if(!onDisc()){ song.pause(); return; }
+    playerWrap.classList.add('playing'); playerStatus.textContent='🎶 Gentle Breeze — beeWaee';
+  }).catch(()=>{ playerStatus.textContent='Song nahi chala — gentle-breeze.mp3 file check karein'; });
+}
+function stopSong(){ song.pause(); playerWrap.classList.remove('playing'); playerStatus.textContent='Stylus ko disk par rakhiye 🎵'; }
+
+/* pivot (1022,200) se pointer ka angle */
+function pointerAngle(e){
+  const svg=arm.ownerSVGElement, p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  return Math.atan2(p.y-200,p.x-1022)*180/Math.PI;
+}
+arm.addEventListener('pointerdown',e=>{
+  e.preventDefault(); arm.setPointerCapture(e.pointerId); arm.classList.add('dragging');
+  grab={start:pointerAngle(e), from:armAngle, moved:false};
+});
+arm.addEventListener('pointermove',e=>{
+  if(!grab)return;
+  const d=pointerAngle(e)-grab.start;
+  if(Math.abs(d)>1)grab.moved=true;
+  setArm(grab.from+d);
+  if(!onDisc())stopSong();
+});
+function dropArm(e){
+  if(!grab)return;
+  const tap=!grab.moved; grab=null; arm.classList.remove('dragging');
+  if(tap) setArm(onDisc()?REST:ON_DISC);      /* sirf tap: rakho / hatao */
+  if(onDisc()) playSong(); else { setArm(REST); stopSong(); }
+}
+arm.addEventListener('pointerup',dropArm);
+arm.addEventListener('pointercancel',dropArm);
+arm.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  e.preventDefault();
+  if(onDisc()){ setArm(REST); stopSong(); } else { setArm(ON_DISC); playSong(); }
+});
+song.addEventListener('ended',()=>{ setArm(REST); stopSong(); });
+
 function openLogin(){document.getElementById("loginModal").style.display="flex";}
-function closeLogin(){document.getElementById("loginModal").style.display="none";}
+function closeLogin(){document.getElementById("loginModal").style.display="none";setArm(REST);stopSong();}
 let isSignup=false;
 function showSignup(){document.getElementById("formTitle").innerText="Signup";document.getElementById("name").style.display="block";document.getElementById("mainBtn").innerText="Signup";isSignup=true;document.getElementById("signupTab").classList.add("active");document.getElementById("loginTab").classList.remove("active");}
 function showLogin(){document.getElementById("formTitle").innerText="Login";document.getElementById("name").style.display="none";document.getElementById("mainBtn").innerText="Login";isSignup=false;document.getElementById("loginTab").classList.add("active");document.getElementById("signupTab").classList.remove("active");}
