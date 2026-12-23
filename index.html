@@ -458,6 +458,8 @@ footer a{ color:#7c3aed; text-decoration:none; font-weight:600; background:linea
 #tonearm.dragging{ transition:none; cursor:grabbing; }
 #tonearm:focus-visible{ filter:drop-shadow(0 0 14px #8b5cf6); }
 .player-status{ margin-top:10px; font-size:13px; font-weight:700; color:#fff; text-shadow:0 1px 6px rgba(60,20,120,0.8); }
+.player-box{ position:relative; padding:56px 18px 18px; border-radius:28px; background:linear-gradient(160deg,rgba(220,180,255,0.6),rgba(140,200,255,0.55)); border:1.5px solid rgba(255,255,255,0.75); }
+.player-box .player-wrap{ max-width:82vw; }
 </style>
 </head>
 <body>
@@ -471,6 +473,10 @@ footer a{ color:#7c3aed; text-decoration:none; font-weight:600; background:linea
       <li class="nav-home nav-active" onclick="goHome(); setActiveNav(this)">
         <span class="nav-icon">🏠</span>
         <span class="nav-label">Home</span>
+      </li>
+      <li onclick="openPlayer()">
+        <span class="nav-icon">🎵</span>
+        <span class="nav-label">Player</span>
       </li>
       <li onclick="openLogin()">
         <span class="nav-icon">👤</span>
@@ -563,7 +569,9 @@ footer a{ color:#7c3aed; text-decoration:none; font-weight:600; background:linea
   </div>
 </div>
 
-<div id="loginModal" class="modal">
+<div id="playerModal" class="modal" onclick="if(event.target===this)closePlayer()">
+  <div class="player-box">
+    <div class="modal-toggle-indicator" onclick="closePlayer()"></div>
   <div class="player-wrap" id="playerWrap">
     <svg viewBox="80 60 1100 1120" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -597,6 +605,10 @@ footer a{ color:#7c3aed; text-decoration:none; font-weight:600; background:linea
     <div class="player-status" id="playerStatus" aria-live="polite">Stylus ko disk par rakhiye 🎵</div>
     <audio id="song" src="gentle-breeze.mp3" preload="auto"></audio>
   </div>
+  </div>
+</div>
+
+<div id="loginModal" class="modal">
   <div class="modal-box">
     <div class="modal-toggle-indicator" onclick="closeLogin()"></div>
     <h3 id="formTitle">Login</h3>
@@ -923,8 +935,10 @@ arm.addEventListener('keydown',e=>{
 });
 song.addEventListener('ended',()=>{ setArm(REST); stopSong(); });
 
+function openPlayer(){document.getElementById("playerModal").style.display="flex";}
+function closePlayer(){document.getElementById("playerModal").style.display="none";}
 function openLogin(){document.getElementById("loginModal").style.display="flex";}
-function closeLogin(){document.getElementById("loginModal").style.display="none";setArm(REST);stopSong();}
+function closeLogin(){document.getElementById("loginModal").style.display="none";}
 let isSignup=false;
 function showSignup(){document.getElementById("formTitle").innerText="Signup";document.getElementById("name").style.display="block";document.getElementById("mainBtn").innerText="Signup";isSignup=true;document.getElementById("signupTab").classList.add("active");document.getElementById("loginTab").classList.remove("active");}
 function showLogin(){document.getElementById("formTitle").innerText="Login";document.getElementById("name").style.display="none";document.getElementById("mainBtn").innerText="Login";isSignup=false;document.getElementById("loginTab").classList.add("active");document.getElementById("signupTab").classList.remove("active");}
